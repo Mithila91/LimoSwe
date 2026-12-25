@@ -3,6 +3,7 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { Shield, Star, Globe } from "lucide-react";
+import { PortableText } from "@portabletext/react";
 
 const PILLAR_ICONS = [Shield, Star, Globe];
 
@@ -14,9 +15,12 @@ const DEFAULT_PILLARS = [
 
 interface Props {
   headline?: string;
-  body1?: string;
-  body2?: string;
-  pillars?: { title: string; body: string }[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  body1?: any[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  body2?: any[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  pillars?: { title: string; body: any[] }[];
 }
 
 export default function AboutSection({ headline, body1, body2, pillars }: Props) {
@@ -46,12 +50,18 @@ export default function AboutSection({ headline, body1, body2, pillars }: Props)
               {headline ?? "Stockholm's Premier Private Chauffeur"}
             </h2>
             <div className="w-16 h-px bg-limo-gold mb-8" />
-            <p className="font-sans text-body-large text-limo-muted leading-relaxed mb-6">
-              {body1 ?? "For discerning clients who expect nothing less than perfection, Limo Sweden delivers a seamless luxury transportation experience across Stockholm and beyond."}
-            </p>
-            <p className="font-sans text-body-base text-limo-muted leading-relaxed">
-              {body2 ?? "Our professionally vetted, multilingual chauffeurs don't just drive — they anticipate your needs, provide local expertise, and ensure every journey is an experience in itself. Whether it's an airport transfer, corporate event, or a guided tour of Stockholm, we arrive 15 minutes early, every time."}
-            </p>
+            <div className="font-sans text-body-large text-limo-muted leading-relaxed mb-6 [&>p]:mb-3 [&_a]:text-limo-gold [&_a]:underline [&_strong]:text-limo-white">
+              {body1?.length
+                ? <PortableText value={body1} />
+                : <p>For discerning clients who expect nothing less than perfection, Limo Sweden delivers a seamless luxury transportation experience across Stockholm and beyond.</p>
+              }
+            </div>
+            <div className="font-sans text-body-base text-limo-muted leading-relaxed [&>p]:mb-3 [&_a]:text-limo-gold [&_a]:underline [&_strong]:text-limo-white">
+              {body2?.length
+                ? <PortableText value={body2} />
+                : <p>Our professionally vetted, multilingual chauffeurs don&apos;t just drive — they anticipate your needs, provide local expertise, and ensure every journey is an experience in itself. Whether it&apos;s an airport transfer, corporate event, or a guided tour of Stockholm, we arrive 15 minutes early, every time.</p>
+              }
+            </div>
           </motion.div>
 
           {/* Right — pillars */}
@@ -72,9 +82,12 @@ export default function AboutSection({ headline, body1, body2, pillars }: Props)
                   <h3 className="font-serif text-heading-3 text-limo-white font-light mb-2">
                     {pillar.title}
                   </h3>
-                  <p className="font-sans text-body-small text-limo-muted leading-relaxed">
-                    {pillar.body}
-                  </p>
+                  <div className="font-sans text-body-small text-limo-muted leading-relaxed [&>p]:mb-1 [&_a]:text-limo-gold [&_a]:underline [&_strong]:text-limo-white">
+                    {pillar.body?.length
+                      ? <PortableText value={pillar.body} />
+                      : null
+                    }
+                  </div>
                 </div>
               </motion.div>
             ))}

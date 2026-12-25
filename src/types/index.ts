@@ -61,7 +61,8 @@ export interface SiteSettings {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   aboutPillars?: { title: string; body: any[] }[];
   conciergHeadline?: string;
-  conciergBody?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  conciergBody?: any[];
   conciergOfferings?: string[];
   googleBusinessUrl?: string;
   metaTitle?: string;

@@ -3,6 +3,7 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { Sparkles, Phone } from "lucide-react";
+import { PortableText } from "@portabletext/react";
 
 const DEFAULT_OFFERINGS = [
   "Private jet & yacht arrangements",
@@ -15,7 +16,8 @@ const DEFAULT_OFFERINGS = [
 
 interface Props {
   headline?: string;
-  body?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  body?: any[];
   offerings?: string[];
 }
 
@@ -60,12 +62,15 @@ export default function ConciergSection({ headline, body, offerings }: Props) {
               className="w-16 h-px bg-limo-gold mb-8 origin-left"
             />
 
-            <motion.p
+            <motion.div
               {...anim({ initial: { opacity: 0 }, animate: inView ? { opacity: 1 } : {}, transition: { duration: 0.7, delay: 0.4 } })}
-              className="font-sans text-body-large text-limo-muted leading-relaxed mb-10"
+              className="font-sans text-body-large text-limo-muted leading-relaxed mb-10 [&>p]:mb-3 [&_a]:text-limo-gold [&_a]:underline [&_strong]:text-limo-white"
             >
-              {body ?? "Our round-the-clock concierge service extends far beyond transportation. From private jet arrangements to exclusive dining reservations — we handle every detail so you can focus on what matters."}
-            </motion.p>
+              {body?.length
+                ? <PortableText value={body} />
+                : <p>Our round-the-clock concierge service extends far beyond transportation. From private jet arrangements to exclusive dining reservations — we handle every detail so you can focus on what matters.</p>
+              }
+            </motion.div>
 
             <motion.a
               {...anim({ initial: { opacity: 0, y: 10 }, animate: inView ? { opacity: 1, y: 0 } : {}, transition: { duration: 0.6, delay: 0.6 } })}
