@@ -4,7 +4,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { Sparkles, Phone } from "lucide-react";
 
-const offerings = [
+const DEFAULT_OFFERINGS = [
   "Private jet & yacht arrangements",
   "Exclusive event planning",
   "Fine dining reservations",
@@ -13,7 +13,14 @@ const offerings = [
   "Guided Stockholm experiences",
 ];
 
-export default function ConciergSection() {
+interface Props {
+  headline?: string;
+  body?: string;
+  offerings?: string[];
+}
+
+export default function ConciergSection({ headline, body, offerings }: Props) {
+  const resolvedOfferings = offerings?.length ? offerings : DEFAULT_OFFERINGS;
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
   const shouldReduceMotion = useReducedMotion();
@@ -45,9 +52,7 @@ export default function ConciergSection() {
               {...anim({ initial: { opacity: 0, y: 20 }, animate: inView ? { opacity: 1, y: 0 } : {}, transition: { duration: 0.8, delay: 0.1 } })}
               className="font-serif text-display-3 text-limo-white font-light leading-tight mb-6"
             >
-              Beyond the
-              <br />
-              <em className="text-limo-gold not-italic">Journey</em>
+              {headline ?? "Beyond the Journey"}
             </motion.h2>
 
             <motion.div
@@ -59,10 +64,7 @@ export default function ConciergSection() {
               {...anim({ initial: { opacity: 0 }, animate: inView ? { opacity: 1 } : {}, transition: { duration: 0.7, delay: 0.4 } })}
               className="font-sans text-body-large text-limo-muted leading-relaxed mb-10"
             >
-              Our round-the-clock concierge service extends far beyond
-              transportation. From private jet arrangements to exclusive dining
-              reservations — we handle every detail so you can focus on what
-              matters.
+              {body ?? "Our round-the-clock concierge service extends far beyond transportation. From private jet arrangements to exclusive dining reservations — we handle every detail so you can focus on what matters."}
             </motion.p>
 
             <motion.a
@@ -77,7 +79,7 @@ export default function ConciergSection() {
 
           {/* Right — offering list */}
           <div className="flex flex-col gap-4">
-            {offerings.map((item, i) => (
+            {resolvedOfferings.map((item, i) => (
               <motion.div
                 key={item}
                 {...anim({ initial: { opacity: 0, x: 30 }, animate: inView ? { opacity: 1, x: 0 } : {}, transition: { duration: 0.5, delay: 0.2 + i * 0.09 } })}

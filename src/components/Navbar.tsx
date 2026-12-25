@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 "use client";
 
 import { useState, useEffect } from "react";
@@ -62,7 +63,7 @@ export default function Navbar() {
           {/* Logo */}
           <a
             href="/"
-            className="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-limo-gold focus-visible:outline-offset-4"
+            className="flex items-center focus-visible:outline-2 focus-visible:outline-limo-gold focus-visible:outline-offset-4"
             aria-label="Limousine Sweden — go to homepage"
           >
             <Image

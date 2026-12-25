@@ -53,6 +53,13 @@ export interface SiteSettings {
   heroMediaType?: "image" | "video" | "videoUrl";
   heroImage?: SanityImageSource;
   heroVideoUrl?: string;
+  aboutHeadline?: string;
+  aboutBody1?: string;
+  aboutBody2?: string;
+  aboutPillars?: { title: string; body: string }[];
+  conciergHeadline?: string;
+  conciergBody?: string;
+  conciergOfferings?: string[];
   googleBusinessUrl?: string;
   metaTitle?: string;
   metaDescription?: string;

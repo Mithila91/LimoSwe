@@ -89,6 +89,79 @@ export default defineType({
       description: "Direct link to an MP4 file (e.g. from a CDN or cloud storage)",
       hidden: ({ document }) => document?.heroMediaType !== "videoUrl",
     }),
+    // ── About Section ──────────────────────────────────────────
+    defineField({
+      name: "aboutHeadline",
+      title: "About — Headline",
+      type: "string",
+      initialValue: "Stockholm's Premier Private Chauffeur",
+      group: undefined,
+    }),
+    defineField({
+      name: "aboutBody1",
+      title: "About — First Paragraph",
+      type: "text",
+      rows: 3,
+      initialValue: "For discerning clients who expect nothing less than perfection, Limo Sweden delivers a seamless luxury transportation experience across Stockholm and beyond.",
+    }),
+    defineField({
+      name: "aboutBody2",
+      title: "About — Second Paragraph",
+      type: "text",
+      rows: 4,
+      initialValue: "Our professionally vetted, multilingual chauffeurs don't just drive — they anticipate your needs, provide local expertise, and ensure every journey is an experience in itself. Whether it's an airport transfer, corporate event, or a guided tour of Stockholm, we arrive 15 minutes early, every time.",
+    }),
+    defineField({
+      name: "aboutPillars",
+      title: "About — Pillars (3 items)",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          fields: [
+            defineField({ name: "title", title: "Title", type: "string" }),
+            defineField({ name: "body", title: "Body", type: "text", rows: 2 }),
+          ],
+          preview: { select: { title: "title" } },
+        },
+      ],
+      initialValue: [
+        { title: "Safety First", body: "All chauffeurs are professionally vetted, background-checked, and trained to the highest standards." },
+        { title: "Unrivalled Luxury", body: "From Rolls Royce to Mercedes-Maybach — every vehicle in our fleet is meticulously maintained." },
+        { title: "Multilingual Service", body: "Our chauffeurs speak multiple languages to ensure seamless communication for our international clients." },
+      ],
+    }),
+
+    // ── Concierge Section ──────────────────────────────────────
+    defineField({
+      name: "conciergHeadline",
+      title: "Concierge — Headline",
+      type: "string",
+      initialValue: "Beyond the Journey",
+    }),
+    defineField({
+      name: "conciergBody",
+      title: "Concierge — Body",
+      type: "text",
+      rows: 3,
+      initialValue: "Our round-the-clock concierge service extends far beyond transportation. From private jet arrangements to exclusive dining reservations — we handle every detail so you can focus on what matters.",
+    }),
+    defineField({
+      name: "conciergOfferings",
+      title: "Concierge — Offerings List",
+      type: "array",
+      of: [{ type: "string" }],
+      initialValue: [
+        "Private jet & yacht arrangements",
+        "Exclusive event planning",
+        "Fine dining reservations",
+        "Personal errands & shopping",
+        "Entertainment & ticketing",
+        "Guided Stockholm experiences",
+      ],
+    }),
+
+    // ── SEO & Contact ──────────────────────────────────────────
     defineField({
       name: "googleBusinessUrl",
       title: "Google Business Profile URL",

@@ -40,8 +40,17 @@ export default async function HomePage() {
           imageUrl={settings?.heroImage ? urlFor(settings.heroImage).width(2000).auto("format").url() : undefined}
           videoUrl={settings?.heroVideoUrl}
         />
-        <AboutSection />
-        <ConciergSection />
+        <AboutSection
+          headline={settings?.aboutHeadline}
+          body1={settings?.aboutBody1}
+          body2={settings?.aboutBody2}
+          pillars={settings?.aboutPillars}
+        />
+        <ConciergSection
+          headline={settings?.conciergHeadline}
+          body={settings?.conciergBody}
+          offerings={settings?.conciergOfferings}
+        />
         <FleetSection vehicles={vehicles} />
         <ServicesSection services={services} />
         <TestimonialsSection testimonials={testimonials} googleBusinessUrl={settings?.googleBusinessUrl} />
