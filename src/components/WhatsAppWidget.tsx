@@ -1,7 +1,7 @@
 export default function WhatsAppWidget() {
   return (
     <a
-      href="https://wa.me/+46101717117"
+      href="https://wa.me/46737061087?s=p"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contact us on WhatsApp"
