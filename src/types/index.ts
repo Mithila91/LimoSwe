@@ -54,9 +54,12 @@ export interface SiteSettings {
   heroImage?: SanityImageSource;
   heroVideoUrl?: string;
   aboutHeadline?: string;
-  aboutBody1?: string;
-  aboutBody2?: string;
-  aboutPillars?: { title: string; body: string }[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  aboutBody1?: any[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  aboutBody2?: any[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  aboutPillars?: { title: string; body: any[] }[];
   conciergHeadline?: string;
   conciergBody?: string;
   conciergOfferings?: string[];

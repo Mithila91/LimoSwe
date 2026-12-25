@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/Limousine-Sweden-terms-conditions",
+        destination: "/terms",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

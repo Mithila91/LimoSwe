@@ -90,12 +90,20 @@ export default function Footer() {
           <p className="font-sans text-body-small text-limo-muted">
             &copy; {year} Limo Sweden. All rights reserved.
           </p>
-          <a
-            href="/privacy"
-            className="font-sans text-body-small text-limo-muted hover:text-limo-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-limo-gold focus-visible:outline-offset-2"
-          >
-            Privacy Policy
-          </a>
+          <div className="flex items-center gap-6">
+            <a
+              href="/terms"
+              className="font-sans text-body-small text-limo-muted hover:text-limo-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-limo-gold focus-visible:outline-offset-2"
+            >
+              Terms & Conditions
+            </a>
+            <a
+              href="/privacy"
+              className="font-sans text-body-small text-limo-muted hover:text-limo-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-limo-gold focus-visible:outline-offset-2"
+            >
+              Privacy Policy
+            </a>
+          </div>
         </div>
       </div>
     </footer>

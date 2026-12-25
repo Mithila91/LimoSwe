@@ -100,16 +100,14 @@ export default defineType({
     defineField({
       name: "aboutBody1",
       title: "About — First Paragraph",
-      type: "text",
-      rows: 3,
-      initialValue: "For discerning clients who expect nothing less than perfection, Limo Sweden delivers a seamless luxury transportation experience across Stockholm and beyond.",
+      type: "array",
+      of: [{ type: "block" }],
     }),
     defineField({
       name: "aboutBody2",
       title: "About — Second Paragraph",
-      type: "text",
-      rows: 4,
-      initialValue: "Our professionally vetted, multilingual chauffeurs don't just drive — they anticipate your needs, provide local expertise, and ensure every journey is an experience in itself. Whether it's an airport transfer, corporate event, or a guided tour of Stockholm, we arrive 15 minutes early, every time.",
+      type: "array",
+      of: [{ type: "block" }],
     }),
     defineField({
       name: "aboutPillars",
@@ -120,15 +118,15 @@ export default defineType({
           type: "object",
           fields: [
             defineField({ name: "title", title: "Title", type: "string" }),
-            defineField({ name: "body", title: "Body", type: "text", rows: 2 }),
+            defineField({
+              name: "body",
+              title: "Body",
+              type: "array",
+              of: [{ type: "block" }],
+            }),
           ],
           preview: { select: { title: "title" } },
         },
-      ],
-      initialValue: [
-        { title: "Safety First", body: "All chauffeurs are professionally vetted, background-checked, and trained to the highest standards." },
-        { title: "Unrivalled Luxury", body: "From Rolls Royce to Mercedes-Maybach — every vehicle in our fleet is meticulously maintained." },
-        { title: "Multilingual Service", body: "Our chauffeurs speak multiple languages to ensure seamless communication for our international clients." },
       ],
     }),
 
@@ -142,9 +140,8 @@ export default defineType({
     defineField({
       name: "conciergBody",
       title: "Concierge — Body",
-      type: "text",
-      rows: 3,
-      initialValue: "Our round-the-clock concierge service extends far beyond transportation. From private jet arrangements to exclusive dining reservations — we handle every detail so you can focus on what matters.",
+      type: "array",
+      of: [{ type: "block" }],
     }),
     defineField({
       name: "conciergOfferings",
