@@ -94,16 +94,9 @@ export default function HeroSection({
 
       {/* Content */}
       <div className="relative z-20 text-center px-6 max-w-5xl mx-auto">
-        <motion.p
-          {...anim({ initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: 0.2 } })}
-          className="font-sans text-label text-limo-gold tracking-[0.25em] uppercase mb-6 whitespace-nowrap"
-        >
-          {tagline}
-        </motion.p>
-
         {brandName && (
           <motion.div
-            {...anim({ initial: { opacity: 0, y: 15 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.35 } })}
+            {...anim({ initial: { opacity: 0, y: 15 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.2 } })}
             className="font-serif font-light tracking-[0.08em] mb-3 text-limo-gold"
             style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 1.1 }}
           >
@@ -112,12 +105,19 @@ export default function HeroSection({
         )}
 
         <motion.h1
-          {...anim({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.5 } })}
-          className="font-serif font-light leading-tight mb-8 text-limo-white/80"
+          {...anim({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.35 } })}
+          className="font-serif font-light leading-tight mb-6 text-limo-white/80"
           style={{ fontSize: "clamp(1.25rem, 2.5vw, 2rem)" }}
         >
           {headline}
         </motion.h1>
+
+        <motion.p
+          {...anim({ initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: 0.5 } })}
+          className="font-sans text-label text-limo-gold tracking-[0.25em] uppercase mb-8 whitespace-nowrap"
+        >
+          {tagline}
+        </motion.p>
 
         <motion.div
           {...anim({ initial: { scaleX: 0 }, animate: { scaleX: 1 }, transition: { duration: 0.8, delay: 0.7 } })}
